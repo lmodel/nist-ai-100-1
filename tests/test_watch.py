@@ -7,6 +7,7 @@ when a release drops a folder, the network fails, NIST adds a file or the
 pinned tag moves.
 """
 
+import http.client
 import importlib.util
 import json
 import urllib.error
@@ -135,15 +136,15 @@ def test_a_release_that_changes_the_licence(watch, tmp_path):
 
 
 def test_a_network_failure_still_writes_a_report(watch, tmp_path):
-    """A check that cannot reach the API is reported as unfinished, sets
-    attention, and leaves the other check to run."""
+    """A check that cannot reach the API is reported as unfinished, exits
+    2, and leaves the other check to run."""
     answers = _answers(watch, NEWER)
     answers[f"{watch.API}/contents/{watch.EDITIONS_PATH}?ref={NEWER}"] = (
-        urllib.error.URLError("Connection refused")
+        urllib.error.URLError(OSError("Connection refused"))
     )
     _stub(watch, answers)
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert (
         "**The editions check could not finish: <urlopen error Connection refused>.**"
         in text
@@ -204,10 +205,10 @@ def test_a_failed_download_still_writes_a_report(watch, tmp_path):
     _stub(
         watch,
         _answers(watch, watch.PINNED_TAG),
-        {url: urllib.error.URLError("Connection refused")},
+        {url: urllib.error.URLError(OSError("Connection refused"))},
     )
     code, text = _run(watch, tmp_path)
-    assert code == 1
+    assert code == 2
     assert "**The downloads check could not finish" in text
 
 
@@ -255,3 +256,24 @@ def test_an_oversized_answer_is_refused(watch):
     watch.urllib.request.build_opener = lambda *_: Opener()
     with pytest.raises(urllib.error.URLError, match="more than"):
         watch._download("https://nvlpubs.nist.gov/x")
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
