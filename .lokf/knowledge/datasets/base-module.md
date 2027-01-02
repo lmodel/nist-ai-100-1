@@ -15,7 +15,7 @@ sources:
     title: Removed
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T02:56:32Z"
+  at: "2027-01-02T12:20:29Z"
 status: draft
 ---
 
@@ -25,7 +25,7 @@ It holds three identifier types, for a function, a category and a subcategory, e
 
 `AiRmfCharacteristicName` holds the seven characteristics, and `AiRmfActorTaskName` the ten tasks and five additional AI actors, with an alias for each spelling the Playbook and AI 600-1 use.[^base]
 
-`AiRmfRecord` is the base of what an adopter records.[^base] lmodel/nist-ai-600-1 vendors this module and the profiles module.[^changelog]
+`AiRmfRecord` is the base of what an adopter records.[^base] lmodel/nist-ai-600-1 and lmodel/nist-ai-rmf import `nist_ai_rmf_common`, the module this one replaces, by address.[^changelog]
 
 [^base]: src/nist_ai_100_1/schema/nist_ai_100_1_base.yaml
 [^changelog]: CHANGELOG.md, Removed

@@ -1,5 +1,13 @@
 # Change Log
 
+## 2027-01-02
+
+* **Changed**: the Removed section of CHANGELOG.md names two importers of the old module, lmodel/nist-ai-600-1 and lmodel/nist-ai-rmf, and says nothing of a profiles module; the concept follows.
+* **Changed**: README.md's Mappings section now also names a profile's `related_mappings` to OSCAL; the concept follows.
+* **Changed**: SECURITY.md names two release assets, not three; the concept drops the Copilot skill zip it no longer mentions.
+* **Changed**: the workflow's header comment now says the schedule fires every day and a run goes ahead on one repository-specific weekday, not fixed to Monday; the concept follows.
+* **Changed**: the workflow's header comment and its cron line now say the check runs each day, not each week; the concept follows.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

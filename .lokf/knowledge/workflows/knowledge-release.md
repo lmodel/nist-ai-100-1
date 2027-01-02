@@ -15,6 +15,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-05T02:56:32Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2027-01-02T12:20:29Z"
 ---
 
 # Knowledge release (knowledge-release.yaml)
