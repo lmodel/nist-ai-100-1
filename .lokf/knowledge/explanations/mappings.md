@@ -15,13 +15,13 @@ sources:
     title: test_mappings_name_a_class_of_the_neighbour
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T02:56:32Z"
+  at: "2027-01-02T12:20:29Z"
 status: draft
 ---
 
 # Mappings
 
-`broad_mappings` name OSCAL's classes for the framework, a function, a category, a subcategory, a Playbook item and a resource. `related_mappings` name CSF 2.0's function, category and subcategory, since Appendix B says the frameworks share that structure.[^readme.md]
+`broad_mappings` name OSCAL's classes for the framework, a function, a category, a subcategory, a Playbook item and a resource, and a profile has `related_mappings` to an OSCAL profile. `related_mappings` name CSF 2.0's function, category and subcategory, since Appendix B says the frameworks share that structure.[^readme.md]
 
 A risk has `related_mappings` to `iso27001:IsmsRisk`, and an AI actor `broad_mappings` to `prov:Agent`.[^readme.md]
 
